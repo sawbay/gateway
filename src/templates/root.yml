@@ -96,3 +96,7 @@ configurations:
   $namespace apiKeys:
     configurationPath: apiKeys.yml
     schemaPath: apiKeys-schema.json
+
+  $namespace oneinch:
+    configurationPath: connectors/oneinch.yml
+    schemaPath: oneinch-schema.json

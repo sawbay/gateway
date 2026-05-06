@@ -38,6 +38,7 @@
     "prepare": "pnpm husky"
   },
   "dependencies": {
+    "@1inch/fusion-sdk": "^2.4.8",
     "@coral-xyz/anchor": "^0.30.1",
     "@ethersproject/abstract-provider": "5.7.0",
     "@ethersproject/address": "5.7.0",
