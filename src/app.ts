@@ -19,6 +19,7 @@ import { configRoutes } from './config/config.routes';
 import { register0xRoutes } from './connectors/0x/0x.routes';
 import { jupiterRoutes } from './connectors/jupiter/jupiter.routes';
 import { meteoraRoutes } from './connectors/meteora/meteora.routes';
+import { oneinchRoutes } from './connectors/oneinch/oneinch.routes';
 import { orcaRoutes } from './connectors/orca/orca.routes';
 import { pancakeswapRoutes } from './connectors/pancakeswap/pancakeswap.routes';
 import { pancakeswapSolRoutes } from './connectors/pancakeswap-sol/pancakeswap-sol.routes';
@@ -100,6 +101,7 @@ const swaggerOptions = {
         description: 'Uniswap connector endpoints',
       },
       { name: '/connector/0x', description: '0x connector endpoints' },
+      { name: '/connector/oneinch', description: '1inch connector endpoints' },
       {
         name: '/connector/pancakeswap-sol',
         description: 'PancakeSwap Solana connector endpoints',
@@ -267,6 +269,11 @@ const configureGatewayServer = () => {
 
     // 0x routes
     app.register(register0xRoutes);
+
+    // OneInch routes
+    app.register(oneinchRoutes.router, {
+      prefix: '/connectors/oneinch/router',
+    });
 
     // Pancakeswap routes
     app.register(pancakeswapRoutes.router, {
